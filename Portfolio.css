@@ -25,13 +25,30 @@ header nav{
     padding-top: 50px;
     
 }
+.skills{
+    display: flex;
+    flex-direction: column;
+}
+.skill-icons{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    row-gap: 50px; 
+    column-gap: 150px;
+}
 .Projects{
     margin-top: 100px;
+}
+.heading{
+    display: flex;
+    justify-content: center;
 }
 .project_box{
     display: flex;
     flex-wrap: wrap;
-    background-color: rgb(31, 30, 30);
+    background-color: transparent;
     border-radius: 10px;
 
     padding: 10px;
