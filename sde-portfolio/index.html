@@ -20,6 +20,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#ask-ai">Ask AI</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -164,6 +165,27 @@
     </div>
   </section>
 
+  <section id="ask-ai" class="container section">
+    <h2 class="section-title">Ask About My Skills</h2>
+    <p class="ai-subtitle">A small retrieval-augmented QA system running entirely in your browser: your question and my resume are both embedded with a sentence-transformer (<code>all-MiniLM-L6-v2</code> via <a href="https://github.com/xenova/transformers.js" target="_blank" rel="noopener">Transformers.js</a>), matched by cosine similarity, and the closest facts are returned. No server, no API key, no cost &mdash; same idea as the RAG pipeline behind my Q&amp;A Chat project.</p>
+    <div class="chat-card">
+      <div id="chat-log" class="chat-log">
+        <div class="msg bot">Hi, I'm a tiny AI running in your browser. Ask me about Mayur's skills, projects, or experience.</div>
+      </div>
+      <div class="quick-asks">
+        <button type="button" class="chip" data-q="What AWS services does Mayur know?">AWS experience?</button>
+        <button type="button" class="chip" data-q="Tell me about the Microtube project">Microtube project</button>
+        <button type="button" class="chip" data-q="What did Mayur do at Capgemini?">Capgemini role</button>
+        <button type="button" class="chip" data-q="What AI and machine learning skills does Mayur have?">AI/ML skills</button>
+      </div>
+      <form id="chat-form" class="chat-input-row">
+        <input id="chat-input" type="text" placeholder="e.g. What backend frameworks does Mayur use?" autocomplete="off">
+        <button type="submit" class="btn btn-primary btn-small">Ask</button>
+      </form>
+      <p id="chat-status" class="chat-status">Model loads on your first question (~25MB, cached after that).</p>
+    </div>
+  </section>
+
   <section id="contact" class="container section">
     <h2 class="section-title">Contact</h2>
     <p>Open to Software Engineer roles. Reach out directly, no form needed.</p>
@@ -195,5 +217,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script type="module" src="ai.js"></script>
 </body>
 </html>
