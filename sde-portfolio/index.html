@@ -21,6 +21,7 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#ask-ai">Ask AI</a></li>
+        <li><a href="#testing">Testing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -184,6 +185,61 @@
       </form>
       <p id="chat-status" class="chat-status">Model loads on your first question (~25MB, cached after that).</p>
     </div>
+  </section>
+
+  <section id="testing" class="container section">
+    <h2 class="section-title">Testing</h2>
+    <p class="ai-subtitle">
+      This site ships with its own end-to-end test suite, written in
+      <a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a>
+      and run by GitHub Actions on every push. The 8 tests below load the real deployed
+      page, click through navigation, download the actual resume file, and even drive
+      the Ask AI chatbot to check it returns a real answer &mdash; the same approach I
+      used for regression testing at Capgemini and Accenture.
+    </p>
+    <p>
+      <a href="https://github.com/Mayursai/portfolio/actions/workflows/tests.yml" target="_blank" rel="noopener">
+        <img src="https://github.com/Mayursai/portfolio/actions/workflows/tests.yml/badge.svg" alt="E2E test status">
+      </a>
+      &nbsp;
+      <a class="btn btn-small" href="https://github.com/Mayursai/portfolio/blob/main/tests/portfolio.spec.js" target="_blank" rel="noopener">Read the full test file on GitHub</a>
+    </p>
+    <pre class="code-block"><code>const { test, expect } = require('@playwright/test');
+
+const SECTIONS = ['about', 'experience', 'projects', 'skills', 'ask-ai', 'contact'];
+
+test.describe('Portfolio site', () =&gt; {
+  test('loads with correct title and hero content', async ({ page }) =&gt; {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/Mayur Sai Yaram/);
+    await expect(page.locator('h1')).toHaveText('Mayur Sai Yaram');
+  });
+
+  test('every nav link points at a real section on the page', async ({ page }) =&gt; {
+    await page.goto('/');
+    for (const id of SECTIONS) {
+      await expect(page.locator(`a[href="#${id}"]`).first()).toBeVisible();
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+  });
+
+  test('resume download link resolves to a real file', async ({ page, request }) =&gt; {
+    await page.goto('/');
+    const href = await page.locator('a[download]').getAttribute('href');
+    const res = await request.get(new URL(href, page.url()).toString());
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('pdf');
+  });
+
+  test('Ask AI chatbot answers a quick-ask question using the real model', async ({ page }) =&gt; {
+    await page.goto('/#ask-ai');
+    await page.click('button.chip:has-text("AWS experience?")');
+    const lastBotMsg = page.locator('#chat-log .msg.bot').last();
+    await expect(lastBotMsg).toContainText('AWS', { timeout: 45000 });
+  });
+
+  // + 4 more: nav scrolling, contact links, project cards, fallback answers
+});</code></pre>
   </section>
 
   <section id="contact" class="container section">

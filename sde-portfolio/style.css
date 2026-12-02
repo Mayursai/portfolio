@@ -259,6 +259,20 @@ h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
 .chat-input-row button { border: none; cursor: pointer; }
 .chat-status { color: var(--text-dim); font-size: 0.8rem; margin: 12px 0 0; }
 
+/* Testing */
+.code-block {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text);
+  margin-top: 16px;
+}
+.code-block code { font-family: 'Courier New', monospace; }
+
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
 .contact-card {
